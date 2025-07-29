@@ -1,0 +1,35 @@
+{
+  "routerMap": [
+    {
+      "name": "register",
+      "pageSourceFile": "src/main/ets/pages/register.ets",
+      "buildFunction": "registerBuilder"
+    },
+    {
+      "name": "ForgetPassword",
+      "pageSourceFile": "src/main/ets/pages/ForgetPassword.ets",
+      "buildFunction": "pagesBuilder"
+    },
+    {
+      "name": "ResetNewPassword",
+      "pageSourceFile": "src/main/ets/pages/ResetNewPassword.ets",
+      "buildFunction": "pagesBuilder"
+    },
+    {
+      "name": "start",
+      "pageSourceFile": "src/main/ets/pages/start.ets",
+      "buildFunction": "startBuilder"
+    },
+    {
+      "name": "main",
+      "pageSourceFile": "src/main/ets/pages/main.ets",
+      "buildFunction": "mainBuilder"
+    },
+    {
+      "name": "tabs",
+      "pageSourceFile": "src/main/ets/pages/TABS.ets",
+      "buildFunction" : "tabsBuilder"
+    }
+
+  ]
+}

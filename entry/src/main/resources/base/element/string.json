@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "letschat"
+    },
+    {
+      "name": "media_read_reason",
+      "value": "用于加载用户发布的视频内容"
+    },
+    {
+      "name": "media_write_reason",
+      "value": "用于缓存视频文件以提升播放体验"
+    },
+    {
+      "name": "upload_photo_reason",
+      "value": "need upload photo"
+    }
+  ]
+}
