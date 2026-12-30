@@ -304,16 +304,21 @@ export class NetworkUtil {
       console.error('Register error:', JSON.stringify(error));
       throw new Error(`Registration failed: ${JSON.stringify(error)}`);
     }
-    const file = fileIo.openSync(avatarFile,fileIo.OpenMode.READ_ONLY);
-    const filePath = getContext().cacheDir+'/'+ file.name;
-    fileIo.copyFileSync(file.fd,filePath)
-    fileIo.closeSync(file.fd);
+    const file: fileIo.File = await fileIo.open(avatarFile, fileIo.OpenMode.READ_ONLY);
+    let avatarName: string;
+    try {
+      avatarName = file.name;
+      const filePath: string = getContext().cacheDir + '/' + avatarName;
+      await fileIo.copyFile(file.fd, filePath);
+    } finally {
+      await fileIo.close(file);
+    }
 
     const userId = registerResult.data;
     const formData = new FormData();
 
     formData.append('userId', userId+'');
-    formData.append('image',  `internal://cache/${file.name}`);
+    formData.append('image', `internal://cache/${avatarName}`);
 
     axios({
       method: 'POST',
